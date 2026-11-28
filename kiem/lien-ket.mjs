@@ -4,7 +4,7 @@ const seen = new Set(), bad = [];
 async function page(u) {
   const html = await (await fetch(u)).text();
   for (const m of html.matchAll(/(?:href|src)="([^"#]+)"/g)) {
-    const abs = new URL(m[1], u).href;
+    const abs = new URL(m[1], u).href.replace("https://gripemap.macappkit.com/", BASE);
     if (abs.startsWith("mailto:")) continue;
     seen.add(abs);
   }

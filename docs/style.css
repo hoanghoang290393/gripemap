@@ -50,3 +50,4 @@ dialog{border:1px solid var(--line);border-radius:18px;background:var(--card);co
 @media (max-width:600px){nav{gap:10px}nav a.l[href='#faq']{display:none}nav .brand{font-size:18px}}
 nav a.l,nav .btn{white-space:nowrap}@media (max-width:600px){nav a.l[href='#pricing']{display:none}}
 @media (max-width:360px){nav{gap:8px}nav .brand img{width:24px;height:24px}nav a.l{font-size:14px}nav .btn.sm{padding-left:10px;padding-right:10px}}
+@media (max-width:360px){nav{gap:6px}nav .brand{font-size:16px;gap:6px}nav .btn.sm{font-size:13px}}

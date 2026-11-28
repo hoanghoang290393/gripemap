@@ -2,3 +2,6 @@ build/cache/
 build/build.log
 node_modules
 .DS_Store
+.wrangler/
+build/build-world.log
+kiem/bang-chung/

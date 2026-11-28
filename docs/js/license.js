@@ -12,7 +12,7 @@ async function post(path, body) {
 
 export function isPro() {
   const l = read();
-  return !!(l && l.ok && Date.now() - (l.checkedAt || 0) < RECHECK + GRACE);
+  return !!(l && l.ok && l.key && (l.checkedAt || 0) <= Date.now() + 60e3 && Date.now() - (l.checkedAt || 0) < RECHECK + GRACE);
 }
 export const licenseInfo = () => read();
 
@@ -34,11 +34,13 @@ export async function activate(rawKey) {
 
 export async function revalidate() {
   const l = read();
-  if (!l?.ok || Date.now() - (l.checkedAt || 0) < RECHECK) return;
+  if (!l?.ok) return;
+  if ((l.checkedAt || 0) > Date.now() + 60e3) { write(null); return; }
+  if (Date.now() - (l.checkedAt || 0) < RECHECK) return;
   try {
     const res = await post("validate", { key: l.key, organization_id: POLAR_ORG_ID, activation_id: l.activationId });
-    if (res.status === 404 || res.status === 403 || (res.j && res.j.status && res.j.status !== "granted")) { write(null); return; }
-    if (res.status < 300) write({ ...l, checkedAt: Date.now() });
+    if (res.status === 404 || res.status === 403 || res.status === 422 || (res.j && res.j.status && res.j.status !== "granted")) { write(null); return; }
+    if (res.status < 300 && (!res.j?.benefit_id || res.j.benefit_id === POLAR_BENEFIT_ID) && (!res.j?.status || res.j.status === "granted")) write({ ...l, checkedAt: Date.now() });
   } catch { /* offline: grace period applies */ }
 }
 

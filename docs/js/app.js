@@ -187,7 +187,7 @@ function exportButtons(reviews, app) {
     if (kind === "json") data = JSON.stringify(reviews, null, 2);
     else {
       const cols = ["appName", "country", "rating", "title", "text", "version", "date", "themes", "votes", "author", "reviewId"];
-      const esc = (v) => `"${String(Array.isArray(v) ? v.join("; ") : v ?? "").replace(/"/g, '""')}"`;
+      const esc = (v) => `"${String(Array.isArray(v) ? v.join("; ") : v ?? "").replace(/^[=+\-@\t\r]/, "'$&").replace(/"/g, '""')}"`; // block spreadsheet formula injection
       data = "﻿" + [cols.join(","), ...reviews.map((r) => cols.map((c) => esc(r[c])).join(","))].join("\n");
     }
     const a = h("a", { href: URL.createObjectURL(new Blob([data], { type: kind === "json" ? "application/json" : "text/csv" })), download: name });

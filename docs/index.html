@@ -1,0 +1,68 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gripemap — what users actually complain about in any App Store app</title>
+<meta name="description" content="Paste any App Store app and get its real complaints in seconds: 1–2★ reviews grouped into themes like crashes, ads, pricing and login, with quotes, rating by version and by country. Free, no sign-up.">
+<link rel="canonical" href="https://hoanghoang290393.github.io/gripemap/"><link rel="icon" href="favicon.png">
+<meta property="og:title" content="Gripemap — the real complaints behind any App Store rating"><meta property="og:description" content="1–2★ reviews grouped into themes with quotes, rating by version and country. Free.">
+<meta property="og:image" content="https://hoanghoang290393.github.io/gripemap/og.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Gripemap","applicationCategory":"BusinessApplication","operatingSystem":"Any (web)","url":"https://hoanghoang290393.github.io/gripemap/","offers":[{"@type":"Offer","price":"0","priceCurrency":"USD"},{"@type":"Offer","price":"19","priceCurrency":"USD","name":"Pro lifetime"}]}</script>
+</head><body>
+<div class="wrap">
+<nav><a class="brand" href="./"><img src="icon.png" width="28" height="28" alt="">Gripemap</a><span class="sp"></span><a class="l" href="apps/">App reports</a><a class="l" href="#pricing">Pricing</a><a class="l" href="#faq">FAQ</a><button class="btn ghost sm" id="licBtn">Enter key</button></nav>
+
+<h1>The <span class="mark">real complaints</span> behind any App Store rating.</h1>
+<p class="lead">Paste an app. Gripemap reads its newest reviews and groups every 1–2★ review into themes — crashes, ads, pricing, login, sync — with real quotes, rating by version and by country. In about ten seconds, free.</p>
+
+<div class="tool" id="tool">
+  <form class="row" id="form" autocomplete="off">
+    <input class="q" id="q" type="search" placeholder="App name or App Store link — e.g. Notion, or apps.apple.com/…/id1232780281" aria-label="App name or App Store link">
+    <select id="cc" aria-label="Country"></select>
+    <button class="btn" id="go">Find complaints</button>
+  </form>
+  <div class="sugg" id="sugg"></div>
+  <div id="proOpts">
+    <div class="chips" id="presets" aria-label="Pro: more countries"></div>
+    <div class="row" style="margin-top:10px"><label class="mute"><input type="checkbox" id="cmp"> Compare with competitors <span class="pro-tag">PRO</span></label></div>
+    <div id="cmpBox" class="hide"><div class="chips" id="cmpList"></div><p class="mute" style="font-size:14px;margin:6px 0 0">Search above and press <b>Add</b> to compare up to 5 apps side by side.</p></div>
+  </div>
+  <div class="progress hide" id="prog"><i></i></div>
+  <p class="mute hide" id="status" style="margin:8px 0 0"></p>
+</div>
+<p class="mute" style="font-size:14px">Uses Apple's public review feed: up to 500 most recent reviews per country. Nothing to install, nothing stored on our side.</p>
+
+<div id="report" class="report"></div>
+</div>
+
+<section class="band"><div class="wrap">
+<h2>Who uses it</h2>
+<div class="cols">
+ <div><h3>App makers</h3><p>See which bug or price change is driving 1★ reviews right now, and whether the last version helped. Answer every common complaint before your rating drops.</p></div>
+ <div><h3>Product & ASO people</h3><p>Pull the top complaints of five competitors in one table. Their 1★ reviews are your roadmap and your App Store screenshot copy.</p></div>
+ <div><h3>Founders & indie hackers</h3><p>Find big apps users are unhappy with — that's demand waiting for a better product.</p></div>
+ <div><h3>Investors & analysts</h3><p>The store shows a lifetime average. Gripemap shows what the last few hundred users are saying, country by country.</p></div>
+</div>
+<p><a href="apps/">Browse ready-made complaint reports for 200+ popular apps →</a></p>
+</div></section>
+
+<section class="band" id="pricing"><div class="wrap">
+<h2>Pricing</h2>
+<div class="price">
+ <div class="plan"><h3>Free</h3><div class="amt">$0</div><ul class="ticks"><li>Any app, any App Store country</li><li>500 newest reviews per report</li><li>Complaint themes with quotes</li><li>Rating by version</li><li>Shareable report links</li></ul></div>
+ <div class="plan pro"><h3>Pro <span class="mute" style="font-weight:400">· one payment, yours forever</span></h3><div class="amt">$19</div><ul class="ticks"><li>Everything in Free</li><li>Up to 40 countries in one report (presets: Top 10, English, Europe, LatAm, Asia)</li><li>Compare up to 5 competitors side by side</li><li>Export every review to CSV / JSON for Sheets, Excel or Notion</li><li>Only-complaints mode and full review browser</li><li>Use on 3 browsers</li></ul><a class="btn" id="buy" href="#">Get Pro — $19</a><p class="mute" style="font-size:13px">Secure checkout by Polar (merchant of record). 14-day refund, no questions.</p></div>
+</div></div></section>
+
+<section class="band" id="faq"><div class="wrap">
+<h2>FAQ</h2>
+<details><summary>Where does the data come from?</summary><p>From Apple's own public endpoints: the iTunes Search API and the App Store customer-reviews feed. Your browser talks to Apple directly — Gripemap has no server and never sees what you search.</p></details>
+<details><summary>Why only 500 reviews per country?</summary><p>That's how many of the newest (or most helpful) reviews Apple's public feed returns. For big apps that usually covers the last days or weeks — exactly the period that matters. Pro adds more countries to widen the sample.</p></details>
+<details><summary>How are complaints grouped?</summary><p>Each 1–2★ review is matched against 14 themes (crashes, bugs, ads, price & subscription, login, data loss & sync, performance, "update made it worse", design, support, notifications, privacy, AI features, missing features) using phrase rules in English plus common Spanish, German, French and Portuguese wording. A review can belong to several themes. Click a theme to read every review behind it.</p></details>
+<details><summary>Does it work for Mac apps and games?</summary><p>Yes — anything on the App Store, including Mac App Store apps and games.</p></details>
+<details><summary>Google Play?</summary><p>Not yet.</p></details>
+<details><summary>Refunds?</summary><p>Within 14 days, just reply to your Polar receipt or open an issue on GitHub.</p></details>
+</div></section>
+
+<div class="wrap"><footer>Gripemap · <a href="privacy.html">Privacy</a> · <a href="https://github.com/hoanghoang290393/gripemap/issues">Support</a> · Payments by Polar. Not affiliated with Apple. App names and icons belong to their owners.</footer></div>
+
+<dialog id="licDlg"><h3>Gripemap Pro</h3><div id="licBody"></div><div class="row" style="margin-top:14px;justify-content:flex-end"><button class="btn ghost sm" id="licClose">Close</button></div></dialog>
+<script type="module" src="js/app.js"></script>
+</body></html>

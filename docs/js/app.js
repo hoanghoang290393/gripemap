@@ -210,11 +210,11 @@ function openLicense(why) {
   } else {
     const inp = h("input", { type: "text", placeholder: "GRIPE-XXXX-…", style: "width:100%", "aria-label": "License key" });
     const msg = h("p", { class: "mute" });
-    body.append(why ? h("p", {}, h("b", {}, why), " is part of Pro.") : null,
+    body.append(...[why ? h("p", {}, h("b", {}, why), " is part of Pro.") : null,
       h("p", {}, `One payment of ${PRICE}, yours forever: 40 countries per report, compare 5 apps, full review browser, CSV/JSON export.`),
       h("a", { class: "btn", href: CHECKOUT_URL, target: "_blank", rel: "noopener" }, `Get Pro — ${PRICE}`),
       h("p", { class: "mute", style: "margin-top:16px" }, "Already bought? Paste the key from your receipt email:"), inp,
-      h("div", { class: "row", style: "margin-top:8px" }, h("button", { class: "btn sm", onclick: async () => { msg.className = "mute"; msg.textContent = "Checking…"; const r = await activate(inp.value); if (r.ok) { msg.className = "ok"; msg.textContent = "Pro is on. Enjoy!"; refreshPro(); } else { msg.className = "err"; msg.textContent = r.error; } } }, "Activate")), msg);
+      h("div", { class: "row", style: "margin-top:8px" }, h("button", { class: "btn sm", onclick: async () => { msg.className = "mute"; msg.textContent = "Checking…"; const r = await activate(inp.value); if (r.ok) { msg.className = "ok"; msg.textContent = "Pro is on. Enjoy!"; refreshPro(); } else { msg.className = "err"; msg.textContent = r.error; } } }, "Activate")), msg].filter(Boolean));
   }
   if (!dlg.open) dlg.showModal();
 }

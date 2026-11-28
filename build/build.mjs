@@ -4,7 +4,7 @@ import fs from "node:fs"; import path from "node:path"; import { fileURLToPath }
 import { summarize, themesOf, normalizeEntry } from "../lib/themes.js";
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 const DOCS = path.join(DIR, "..", "docs"), OUT = path.join(DOCS, "apps"), CACHE = path.join(DIR, "cache");
-const SITE = "https://hoanghoang290393.github.io/gripemap/";
+const SITE = "https://gripemap.macappkit.com/";
 fs.mkdirSync(OUT, { recursive: true }); fs.mkdirSync(CACHE, { recursive: true });
 const LIMIT = +(process.argv[process.argv.indexOf("--limit") + 1] || 0) || Infinity;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

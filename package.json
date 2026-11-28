@@ -1,0 +1,2 @@
+{ "name": "gripemap", "private": true, "type": "module",
+  "scripts": { "test": "node --test tests/themes.test.js && node tests/e2e.mjs" } }

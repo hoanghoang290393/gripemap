@@ -2,8 +2,8 @@
 
 **The real complaints behind any App Store rating.** Paste an app and Gripemap groups its newest 1–2★ reviews into themes — crashes, ads, pricing, login, sync, "update made it worse" — with quotes, rating by version and by country.
 
-- Use it: https://hoanghoang290393.github.io/gripemap/
-- Ready-made reports for 150 popular apps: https://hoanghoang290393.github.io/gripemap/apps/
+- Use it: https://gripemap.macappkit.com/
+- Ready-made reports for 150 popular apps: https://gripemap.macappkit.com/apps/
 
 Runs entirely in your browser against Apple's public endpoints (iTunes Search API + customer-reviews feed). No server, no tracking.
 

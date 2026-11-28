@@ -49,3 +49,4 @@ dialog{border:1px solid var(--line);border-radius:18px;background:var(--card);co
 .apphead>*{min-width:0}.apphead .row{flex-wrap:wrap}@media (max-width:600px){.apphead .btn{white-space:normal}.apphead>span[style*='flex:1']{display:none}}
 @media (max-width:600px){nav{gap:10px}nav a.l[href='#faq']{display:none}nav .brand{font-size:18px}}
 nav a.l,nav .btn{white-space:nowrap}@media (max-width:600px){nav a.l[href='#pricing']{display:none}}
+@media (max-width:360px){nav{gap:8px}nav .brand img{width:24px;height:24px}nav a.l{font-size:14px}nav .btn.sm{padding-left:10px;padding-right:10px}}

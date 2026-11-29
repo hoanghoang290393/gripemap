@@ -4,4 +4,4 @@
 /js/*
   Cache-Control: public, max-age=3600
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.mzstatic.com; connect-src 'self' https://itunes.apple.com https://api.polar.sh; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://buy.polar.sh
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.mzstatic.com; connect-src 'self' https://itunes.apple.com https://api.polar.sh https://cloudflareinsights.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://buy.polar.sh
